@@ -1,5 +1,5 @@
-width=420
-height=550
+width=700
+height=400
 location=center
 show=drun
 matching=fuzzy
@@ -8,7 +8,7 @@ filter_rate=100
 allow_markup=true
 no_actions=true
 halign=fill
-orientation=vertical
+orientation=ver
 content_halign=fill
 insensitive=true
 allow_images=true
