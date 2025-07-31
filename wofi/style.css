@@ -1,89 +1,91 @@
-
- * {
+* {
     font-family: 'JetBrains Mono Nerd Font', monospace;
     font-size: 14px;
- }
+}
 
- /* Window */
- window {
+/* Window */
+window {
     margin: 0px;
-    padding: 10px;
+    padding: 20px;
     border: 0px solid #8aadf4;
-    border-radius: 0px;
-    background-color: #24273a;
+    border-radius: 8px;
+    /*background-image: url("file:///home/luna/.config/hypr/wallpapers/chainsawman_girl.png");*/
+    background-size: cover;
+    background-position: center;
     animation: slideIn 0.5s ease-in-out both;
- }
+}
 
- /* Slide In */
- @keyframes slideIn {
-    0% {
-       opacity: 0;
-    }
+/* Slide In */
+@keyframes slideIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
 
-    100% {
-       opacity: 1;
-    }
- }
-
- /* Inner Box */
- #inner-box {
+/* Outer box (horizontal container for input + list) */
+#outer-box {
     margin: 5px;
     padding: 10px;
     border: none;
-    background-color: #24273a;
-    animation: fadeIn 0.5s ease-in-out both;
- }
+    background-color: rgba(36, 39, 58, 0.85);
+    orientation: horizontal;
+    border-radius: 8px;
+}
 
- /* Fade In */
- @keyframes fadeIn {
-    0% {
-       opacity: 0;
-    }
-
-    100% {
-       opacity: 1;
-    }
- }
-
- /* Outer Box */
- #outer-box {
-    margin: 5px;
-    padding: 10px;
-    border: none;
-    background-color: #24273a;
- }
-
- /* Scroll */
- #scroll {
-    margin: 0px;
-    padding: 10px;
-    border: none;
- }
-
- /* Input */
- #input {
-    margin: 5px;
-    padding: 10px;
+/* Input (Search Bar - Left) */
+#input {
+    margin: 5px 20px 5px 5px;
+    padding: 15px;
+    min-width: 240px;
     border: none;
     color: #8aadf4;
-    background-color: #494d64;
+    background-color: rgba(73, 77, 100, 0.7);
+    border-radius: 6px;
     animation: fadeIn 0.5s ease-in-out both;
- }
+}
 
- /* Text */
- #text {
+/* Inner Box (App List - Right) */
+#inner-box {
+    width: auto;
     margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: transparent;
+    animation: fadeIn 0.5s ease-in-out both;
+    orientation: vertical; /* App list remains vertical */
+}
+
+/* Scroll container for entries */
+#scroll {
+    margin: 0px;
+    padding: 10px;
+    border: none;
+}
+
+/* Entries */
+#entry {
+    border-radius: 6px;
+}
+
+/* Text inside entries */
+#text {
+    margin: auto;
     padding: 10px;
     border: none;
     color: #cad3f5;
     animation: fadeIn 0.5s ease-in-out both;
- }
+}
 
- /* Selected Entry */
- #entry:selected {
-   background-color: #8aadf4;
- }
+/* Selected entry styling */
+#entry:selected {
+    background-color: #8aadf4;
+}
 
- #entry:selected #text {
+#entry:selected #text {
     color: #24273a;
- }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
