@@ -1,16 +1,25 @@
 [global]
-frame_color = "#8AADF4"
-separator_color= frame
+background = "#0e1721"
+foreground = "#c7c2c5"
+frame_color = "#4C544C"
+timeout = 6
+padding = 10
+horizontal_padding = 10
+corner_radius = 8
+transparency = 10
+script = ~/.config/dunst/scripts/play-notif.sh
 
 [urgency_low]
-background = "#24273A"
-foreground = "#CAD3F5"
+background = "#0e1721"
+foreground = "#9b9097"
+frame_color = "#4C544C"
 
 [urgency_normal]
-background = "#24273A"
-foreground = "#CAD3F5"
+background = "#0e1721"
+foreground = "#c7c2c5"
+frame_color = "#4C544C"
 
 [urgency_critical]
-background = "#24273A"
-foreground = "#CAD3F5"
-frame_color = "#F5A97F"
+background = "#4C544C"
+foreground = "#c7c2c5"
+frame_color = "#4C544C"
