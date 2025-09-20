@@ -1,0 +1,132 @@
+@import url('/home/luna/.cache/wal/colors-waybar.css');
+
+@define-color mauve  @color9;
+@define-color red  @color9;
+@define-color lavender  @color7;
+@define-color text  @color7;
+
+/* Font and global styling */
+* {
+    font-family: 'JetBrains Mono Nerd Font', monospace;
+    font-size: 14px;
+}
+
+/* Window */
+window {
+    margin: 0px;
+    padding: 20px;
+    border: 0px solid @lavender;
+    border-radius: 8px;
+    background-size: cover;
+    background-color: alpha(@background,.5);
+    background-position: center;
+    animation: slideIn 0.5s ease-in-out both;
+}
+
+/* Slide In */
+@keyframes slideIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Outer box (grid layout: input + list) */
+#outer-box {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 10px;
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: alpha(@background,.5);
+    border-radius: 8px;
+}
+
+/* Input (left column of grid) */
+#input {
+    display: flex;
+    align-items: center;
+    margin: 5px 20px 5px 5px;
+    padding: 15px;
+    min-width: 240px;
+    border: none;
+    color: #8aadf4;
+    background-color: alpha(@color9, 0.7);
+    border-radius: 6px;
+    animation: fadeIn 0.5s ease-in-out both;
+}
+
+/* Optional: Image inside the input bar */
+#input image {
+    margin-right: 10px;
+    padding-right: 10px;
+    border: none;
+    color: #f7768e; /* passend zu @red */
+}
+
+/* Reset child styles inside input */
+#input * {
+    border: none;
+    outline: none;
+}
+
+/* Inner box (right column of grid) */
+#inner-box {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: transparent;
+    animation: fadeIn 0.5s ease-in-out both;
+}
+
+/* Scrollable container */
+#scroll {
+    margin: 0px;
+    padding: 10px;
+    border: none;
+}
+
+/* Entry styling */
+#entry {
+    border-radius: 6px;
+    padding: 20px 0 20px 45px;
+}
+
+/* Entry arrow icon */
+#entry arrow {
+    border: none;
+    color: #b7bdf8; /* @lavender */
+}
+
+/* Text inside entries */
+#text {
+    margin: auto;
+    padding: 10px;
+    border: none;
+    color: #cad3f5;
+    animation: fadeIn 0.5s ease-in-out both;
+}
+
+/* Selected entry */
+#entry:selected {
+    background-color: alpha(@color9, 0.7);
+    border-radius: 20px;
+}
+
+#entry:selected #text {
+    color: #24273a;
+}
+
+/* Entry drag active state */
+#entry:drop(active) {
+    background-color: #b7bdf8 !important; /* @lavender */
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
