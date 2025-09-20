@@ -1,31 +1,29 @@
+@import url('/home/luna/.cache/wal/colors-waybar.css');
 * {
-    border: none;
-    border-radius: 0;
+    
+    border-radius:10px;
     font-family: "JetBrainsMono Nerd Font";
     font-weight: bold;
     font-size: 16px;
     min-height: 30px;
-
 }
 
-
 window#waybar {
-    background: rgba(21, 18, 27, 0);
-    color: #cad3f5;
-
+    opacity: 0.83;
+    background: none;
+    color: @color7;
+    
 }
 
 tooltip {
-    opacity: 0.9;
-    background: #24273a;
-    border-radius: 10px;
-    border-width: 2px;
-    border-style: solid;
+    opacity: 0.83;
+    background: alpha(@background, 1);
+    border: none;
 }
 
 #tray {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background,1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -34,9 +32,31 @@ tooltip {
     border-radius: 10px 10px 10px 10px;
 }
 
-#custom-gpu-usage {
-    background: #24273a;
+/* Hover-Effekte */
+#clock:hover,
+#custom-updates:hover,
+#custom-launcher:hover,
+#custom-temp:hover,
+#custom-divider:hover,
+#custom-gpu-usage:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover,
+#cpu:hover,
+#memory:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#custom-notification:hover,
+#temperature:hover {
+    transition: all 0.3s ease;
+    color: @color9;
     opacity: 0.9;
+}
+
+
+#custom-gpu-usage {
+    background: alpha(@background,1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -46,8 +66,8 @@ tooltip {
 }
 
 #bluetooth {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background,1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -56,21 +76,40 @@ tooltip {
     border-radius: 0px 10px 10px 0px;
 }
 
-
 #battery {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background,1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     border-radius: 0px 10px 10px 0px;
+    color: @color7;
 }
 
+#battery.charging {
+    color: #26A65B;
+}
+
+#battery.warning:not(.charging) {
+    color: #ffbe61;
+}
+
+#battery.critical:not(.charging) {
+    color: #f53c3c;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+
+
 #pulseaudio {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background,1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -80,8 +119,8 @@ tooltip {
 }
 
 #backlight {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background,1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -91,8 +130,8 @@ tooltip {
 }
 
 #custom-updates {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -102,39 +141,44 @@ tooltip {
 }
 
 #network {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     border-radius: 0px 0px 0px 0px;
+    color: @color7;
 }
 
 #memory {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     border-radius: 0px 0px 0px 0px;
+    color: @color7;
 }
+
 #cpu {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     border-radius: 0px 0px 0px 0px;
+    color: @color7;
 }
+
 #custom-launcher {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -142,20 +186,22 @@ tooltip {
     margin-right: 0px;
     border-radius: 10px 0px 0px 10px;
 }
-#clock{
-    background: #24273a;
-    opacity: 0.9;
+
+#clock {
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
     border-radius: 10px 10px 10px 10px;
+    color: @color7;
 }
 
 #custom-divider {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
@@ -165,12 +211,13 @@ tooltip {
 }
 
 #custom-temp {
-    background: #24273a;
-    opacity: 0.9;
+    background: alpha(@background, 1);
+    opacity: 0.83;
     padding: 0px 10px;
     margin-top: 8px;
     margin-bottom: 0px;
     margin-left: 0px;
     margin-right: 0px;
-    border-radius: 0px 0px 0px 0px;  /* Optional: Anpassen wie bei anderen */
+    border-radius: 0px 0px 0px 0px;
 }
+
